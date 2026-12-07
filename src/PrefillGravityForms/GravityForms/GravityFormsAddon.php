@@ -247,7 +247,8 @@ class GravityFormsAddon extends GFAddOn
                 ],
             ],
             [
-                'title' => esc_html__('Certificaten', 'prefill-gravity-forms'),
+                'title' => esc_html__('Verbinding (TLS)', 'prefill-gravity-forms'),
+                'description' => esc_html__('Het servercertificaat van de API van de leverancier wordt altijd gevalideerd, ook wanneer er geen SSL certificaten (mTLS) worden gebruikt.', 'prefill-gravity-forms'),
                 'fields' => [
                     [
                         'label' => __('Certificaten hoofd locatie', 'prefill-gravity-forms'),
@@ -255,8 +256,22 @@ class GravityFormsAddon extends GFAddOn
                         'class' => 'medium',
                         'name' => "{$prefix}location-root-path-certificates",
                         'default_value' => $this->getRootPathToCertificates(),
-                        'required' => true,
+                        'required' => false,
+                        'tooltip' => esc_html__('De map waarin de certificaten staan. Bij een multisite staan de certificaten in een submap met het ID van de site.', 'prefill-gravity-forms'),
                     ],
+                    [
+                        'label' => esc_html__('Leverancier certificaat (CA)', 'prefill-gravity-forms'),
+                        'type' => 'select',
+                        'name' => "{$prefix}supplier-certificate",
+                        'choices' => $this->getSupplierCertificates(),
+                        'required' => false,
+                        'tooltip' => esc_html__('Optioneel: het certificaat of de CA van de leverancier (.crt, .cer of .pem) om het servercertificaat van de API te valideren. Nodig wanneer de leverancier een eigen of self-signed CA gebruikt. Plaats het bestand in de certificaten hoofd locatie. Als dit niet is ingesteld, wordt het servercertificaat gevalideerd tegen de standaard CA-bundel van de server.', 'prefill-gravity-forms'),
+                    ],
+                ],
+            ],
+            [
+                'title' => esc_html__('Certificaten', 'prefill-gravity-forms'),
+                'fields' => [
                     [
                         'label' => esc_html__('Publiek certificaat', 'prefill-gravity-forms'),
                         'type' => 'select',
@@ -280,14 +295,6 @@ class GravityFormsAddon extends GFAddOn
                         'name' => "{$prefix}passphrase",
                         'required' => false,
                         'tooltip' => esc_html__('Voer hier het wachtwoord in dat hoort bij het publieke en privé certificaat. Laat dit veld leeg als het privé certificaat niet met een wachtwoord is beveiligd.', 'prefill-gravity-forms'),
-                    ],
-                    [
-                        'label' => esc_html__('Leverancier certificaat', 'prefill-gravity-forms'),
-                        'type' => 'select',
-                        'name' => "{$prefix}supplier-certificate",
-                        'choices' => $this->getPublicCertificates(),
-                        'required' => false,
-                        'tooltip' => esc_html__('Optioneel: het certificaat of de CA van de leverancier om het servercertificaat van de API te valideren. Als dit niet is ingesteld, wordt TLS peer- en host-verificatie uitgeschakeld en kan de server mogelijk niet veilig worden geauthenticeerd.', 'prefill-gravity-forms'),
                     ],
                 ],
                 'dependency' => [
@@ -331,6 +338,14 @@ class GravityFormsAddon extends GFAddOn
     private function getPublicCertificates(): array
     {
         return $this->formatListOfCertificates(glob($this->getCertificateLocation() . '/*.{crt,cer}', GLOB_BRACE));
+    }
+
+    /**
+     * Get all the certificates from the storage map which can be used as the supplier CA.
+     */
+    private function getSupplierCertificates(): array
+    {
+        return $this->formatListOfCertificates(glob($this->getCertificateLocation() . '/*.{crt,cer,pem}', GLOB_BRACE) ?: []);
     }
 
     /**

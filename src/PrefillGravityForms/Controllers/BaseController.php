@@ -443,27 +443,22 @@ abstract class BaseController
     }
 
     /**
-     * Verification of the peer's SSL certificate and host is only necessary when
-     * SSL certificates are used and a supplier certificate is provided.
-     */
-    private function shouldVerifyPeerHost(): bool
-    {
-        return $this->settings->useSSLCertificates() && $this->settings->getSupplierCertificate();
-    }
-
-    /**
      * Applies SSL options to the cURL handle based on the settings.
+     *
+     * The peer's certificate and host are always verified, regardless of the use of client
+     * certificates (mTLS). When a supplier certificate (CA) is configured, that file is used
+     * as the trust anchor, otherwise the system CA bundle is used.
      */
     private function applyCurlSSLOptions(CurlHandle $curl): void
     {
-        $shouldVerifyPeerHost = $this->shouldVerifyPeerHost();
+        $supplierCertificate = $this->settings->getSupplierCertificate();
 
-        if ($shouldVerifyPeerHost) {
-            curl_setopt($curl, CURLOPT_CAINFO, $this->settings->getSupplierCertificate());
+        if ('' !== $supplierCertificate) {
+            curl_setopt($curl, CURLOPT_CAINFO, $supplierCertificate);
         }
 
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, $shouldVerifyPeerHost);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, $shouldVerifyPeerHost ? 2 : 0);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 2);
         curl_setopt($curl, CURLOPT_TIMEOUT, $this->timeoutOptionCURL());
     }
 
@@ -546,11 +541,6 @@ abstract class BaseController
             if ('' !== $publicCertificate && '' !== $privateCertificate) {
                 $args[CURLOPT_SSLCERT] = $publicCertificate;
                 $args[CURLOPT_SSLKEY] = $privateCertificate;
-            }
-
-            $supplierCertificate = $this->settings->getSupplierCertificate();
-            if (0 < strlen($supplierCertificate)) {
-                $args[CURLOPT_CAINFO] = $supplierCertificate;
             }
         }
 
