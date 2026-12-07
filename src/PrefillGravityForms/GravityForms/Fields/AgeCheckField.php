@@ -10,11 +10,13 @@ use Exception;
 use GF_Field;
 use OWC\PrefillGravityForms\GravityForms\Fields\Traits\CheckBSN;
 use OWC\PrefillGravityForms\GravityForms\Fields\Traits\Icons;
+use OWC\PrefillGravityForms\GravityForms\Fields\Traits\PrefilledValue;
 
 class AgeCheckField extends GF_Field
 {
     use CheckBSN;
     use Icons;
+    use PrefilledValue;
 
     protected const AGE_CHECK_VALIDATION_FAILED_CSS_CLASS = 'error';
     protected const AGE_CHECK_VALIDATION_SUCCESS_CSS_CLASS = 'success';
@@ -66,11 +68,14 @@ class AgeCheckField extends GF_Field
 
     public function validate($value, $form)
     {
-        $dateOfBirth = $value;
+        // Validate against the BRP value set server-side, never against the submitted value.
+        $dateOfBirth = $this->get_prefilled_value();
 
         if (empty($dateOfBirth)) {
             $this->failed_validation = true;
             $this->validation_message = __('Het ophalen van uw geboortedatum is mislukt, probeer het later nog eens.', 'prefill-gravity-forms');
+
+            return;
         }
 
         if (! $this->check_age($dateOfBirth)) {
@@ -95,7 +100,7 @@ class AgeCheckField extends GF_Field
         }
 
         $bsn = $this->check_bsn_value_from_session();
-        $dateOfBirth = $value;
+        $dateOfBirth = $this->get_prefilled_value();
         $minimumAgeSetting = $this->get_minimum_age_setting();
         $maximumAgeSetting = $this->get_maximum_age_setting();
 
@@ -127,7 +132,7 @@ class AgeCheckField extends GF_Field
 
         return $this->format_field_input(
             $form,
-            $value,
+            $dateOfBirth,
             $this->get_check_success_message(),
             $this->get_success_svg(),
             self::AGE_CHECK_VALIDATION_SUCCESS_CSS_CLASS
@@ -146,7 +151,7 @@ class AgeCheckField extends GF_Field
      */
     public function get_field_container($atts, $form)
     {
-        $dateOfBirth = $_POST["input_$this->id"] ?? $this->defaultValue;
+        $dateOfBirth = $this->get_prefilled_value();
         $successMessageIsEmpty = empty($this->pgAgeCheckSuccessMessage ?? false);
 
         if ($dateOfBirth && $this->check_age($dateOfBirth) && $successMessageIsEmpty) {
@@ -271,7 +276,7 @@ class AgeCheckField extends GF_Field
     {
         $field_id = $this->is_entry_detail() || $this->is_form_editor() || 0 == $form['id'] ? "input_$this->id" : 'input_' . $form['id'] . "_$this->id";
         $input = "<p class='owc-pg-alert owc-pg-age-check {$alert_type_class}'>$icon $message</p>";
-        $input_hidden = "<input name='input_{$this->id}' id='{$field_id}' type='hidden' value='{$value}' />";
+        $input_hidden = sprintf("<input name='input_%d' id='%s' type='hidden' value='%s' />", (int) $this->id, esc_attr($field_id), esc_attr($value));
 
         return "<div class='ginput_container owc-pg' id='{$this->id}'>{$input}{$input_hidden}</div>";
     }

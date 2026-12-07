@@ -25,7 +25,10 @@ class GravityFormsServiceProvider extends ServiceProvider
 
     protected function registerHooks(): void
     {
-        add_filter('gform_pre_render', (new GravityForms())->preRender(...));
+        $gravityForms = new GravityForms();
+        add_filter('gform_pre_render', $gravityForms->preRender(...));
+        // Prefill again before validation so the check fields validate against the BRP value instead of the submitted value.
+        add_filter('gform_pre_validation', $gravityForms->preRender(...));
         add_filter('gform_field_content', (new GravityFormsPrefilledFields())->addReadonlyAttribute(...), 10, 5);
         add_filter('gform_form_settings_fields', (new GravityFormsFormSettings())->addFormSettings(...), 9999, 2);
         add_filter('gform_field_groups_form_editor', $this->fieldGroupsFormEditor(...), 999, 1);
