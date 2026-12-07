@@ -4,17 +4,18 @@ use OWC\PrefillGravityForms\Services\PersonalDataService;
 
 $retrievedValue = (new PersonalDataService($attributes['selectedSupplier']['value'] ?? ''))->get($attributes['selectedOption']['value'] ?? '', $attributes['goalBinding'] ?? '');
 $label = preg_replace('/\s*\(V\d+\)$/', '', $attributes['selectedOption']['label'] ?? '');
+$htmlElement = $attributes['htmlElement'] ?? 'p';
+$htmlElement = in_array($htmlElement, ['div', 'p', 'span'], true) ? $htmlElement : 'p';
 
-if ($attributes['isChildOfTable'] && ! empty($retrievedValue)) : ?>
+if (! empty($attributes['isChildOfTable']) && ! empty($retrievedValue)) : ?>
 	<tr>
 		<th><?php echo esc_html($label); ?></th>
 		<td><?php echo esc_html($retrievedValue); ?></td>
 	</tr>
 <?php elseif (! empty($retrievedValue)) :
-    echo sprintf(
-        "<%s>%s</%s>",
-        $attributes['htmlElement'] ?? 'p',
-        esc_html($retrievedValue),
-        $attributes['htmlElement'] ?? 'p'
+    printf(
+        '<%1$s>%2$s</%1$s>',
+        tag_escape($htmlElement),
+        esc_html($retrievedValue)
     );
 endif;
