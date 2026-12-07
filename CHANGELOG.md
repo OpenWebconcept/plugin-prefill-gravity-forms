@@ -5,7 +5,13 @@
 -   Added: UserModel address getters for BRP API v2 (`street()`, `city()`, `houseNumberAddition()`, `nummeraanduidingIdentificatie()`)
 -   Added: number of residents at the residential address via BRP search query `ZoekMetNummeraanduidingIdentificatie` (`PostController::countResidents()`, `UserModel::residentsCount()`)
 -   Added: mappable field "Aantal bewoners" in the Gravity Forms field mapping (v2 suppliers) and the Personal Data Row block
+-   Changed: the supplier certificate (CA) and certificates location moved to the new settings section 'Verbinding (LS)' and are used regardless of mTLS; `.pem` files can be selected as supplier certificate
 -   Fix: `zipcode()`, `houseNumber()` and `houseLetter()` of the UserModel now return values for BRP API v2 responses
+-   Fix: escape the HTML element of the personal-data-row block (stored XSS)
+-   Fix: always verify the TLS certificate and host of the supplier API, also without client certificates (mTLS)
+-   Fix: validate the age and municipality checks against the BRP value retrieved server-side instead of the submitted value
+
+> **Upgrade note:** suppliers using a private or self-signed CA must have their CA configured as 'Leverancier certificaat (CA)' before updating, otherwise requests fail on TLS verification.
 
 ## [v2.1.3] - 2026-11-23
 
