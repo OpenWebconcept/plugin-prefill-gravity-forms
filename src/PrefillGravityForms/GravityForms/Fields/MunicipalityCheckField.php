@@ -7,11 +7,13 @@ namespace OWC\PrefillGravityForms\GravityForms\Fields;
 use GF_Field;
 use OWC\PrefillGravityForms\GravityForms\Fields\Traits\CheckBSN;
 use OWC\PrefillGravityForms\GravityForms\Fields\Traits\Icons;
+use OWC\PrefillGravityForms\GravityForms\Fields\Traits\PrefilledValue;
 
 class MunicipalityCheckField extends GF_Field
 {
     use CheckBSN;
     use Icons;
+    use PrefilledValue;
 
     protected const MUNICIPALITY_CHECK_VALIDATION_FAILED_CSS_CLASS = 'error';
     protected const MUNICIPALITY_CHECK_VALIDATION_SUCCESS_CSS_CLASS = 'success';
@@ -63,14 +65,17 @@ class MunicipalityCheckField extends GF_Field
 
     public function validate($value, $form)
     {
-        $municipalityCode = $value;
+        // Validate against the BRP value set server-side, never against the submitted value.
+        $municipalityCode = $this->get_prefilled_value();
 
         if (empty($municipalityCode)) {
             $this->failed_validation = true;
             $this->validation_message = __('Het ophalen van de gemeentecode van uw gemeente is mislukt, probeer het later nog eens.', 'prefill-gravity-forms');
+
+            return;
         }
 
-        $municipalityCodeSetting = $this->pgMunicipalityCodeCheckValue ?? false;
+        $municipalityCodeSetting = $this->get_municipality_code_setting();
 
         if (! $this->check_municipality_code($municipalityCodeSetting, $municipalityCode)) {
             $this->failed_validation = true;
@@ -94,7 +99,7 @@ class MunicipalityCheckField extends GF_Field
         }
 
         $bsn = $this->check_bsn_value_from_session();
-        $municipalityCode = $value;
+        $municipalityCode = $this->get_prefilled_value();
         $municipalityCodeSetting = $this->get_municipality_code_setting();
 
         if (empty($bsn) || empty($municipalityCodeSetting)) {
@@ -125,7 +130,7 @@ class MunicipalityCheckField extends GF_Field
 
         return $this->format_field_input(
             $form,
-            $value,
+            $municipalityCode,
             $this->get_check_success_message(),
             $this->get_success_svg(),
             self::MUNICIPALITY_CHECK_VALIDATION_SUCCESS_CSS_CLASS
@@ -144,7 +149,7 @@ class MunicipalityCheckField extends GF_Field
      */
     public function get_field_container($atts, $form)
     {
-        $municipalityCode = $_POST["input_$this->id"] ?? $this->defaultValue;
+        $municipalityCode = $this->get_prefilled_value();
         $municipalityCodeSetting = $this->get_municipality_code_setting();
         $successMessageIsEmpty = empty($this->pgMunicipalityCheckSuccessMessage ?? false);
 
@@ -219,7 +224,9 @@ class MunicipalityCheckField extends GF_Field
      */
     protected function get_municipality_code_setting(): string
     {
-        return $this->pgMunicipalityCodeCheckValue ?? '';
+        $setting = $this->pgMunicipalityCodeCheckValue ?? '';
+
+        return is_string($setting) || is_numeric($setting) ? (string) $setting : '';
     }
 
     /**
@@ -261,7 +268,7 @@ class MunicipalityCheckField extends GF_Field
     {
         $field_id = $this->is_entry_detail() || $this->is_form_editor() || 0 == $form['id'] ? "input_$this->id" : 'input_' . $form['id'] . "_$this->id";
         $input = "<p class='owc-pg-alert owc-pg-municipality-check {$alert_type_class}'>$icon $message</p>";
-        $input_hidden = "<input name='input_{$this->id}' id='{$field_id}' type='hidden' value='{$value}' />";
+        $input_hidden = sprintf("<input name='input_%d' id='%s' type='hidden' value='%s' />", (int) $this->id, esc_attr($field_id), esc_attr($value));
 
         return "<div class='ginput_container owc-pg' id='{$this->id}'>{$input}{$input_hidden}</div>";
     }
