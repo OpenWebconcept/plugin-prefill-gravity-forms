@@ -8,13 +8,7 @@ trait CheckBSN
 {
     protected function bsnValueFromSession(): string
     {
-        $bsn = Helpers::currentUserHasBSN();
-
-        if (empty($bsn)) {
-            $bsn = $this->fake_session_bsn();
-        }
-
-        return $bsn;
+        return Helpers::currentUserHasBSN();
     }
 
     /**
