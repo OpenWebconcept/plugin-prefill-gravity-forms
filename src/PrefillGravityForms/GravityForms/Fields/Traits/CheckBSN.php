@@ -6,7 +6,7 @@ use OWC\PrefillGravityForms\Helpers;
 
 trait CheckBSN
 {
-    protected function check_bsn_value_from_session(): string
+    protected function bsnValueFromSession(): string
     {
         $bsn = Helpers::currentUserHasBSN();
 
