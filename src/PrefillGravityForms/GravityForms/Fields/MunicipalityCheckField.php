@@ -66,7 +66,7 @@ class MunicipalityCheckField extends GF_Field
     public function validate($value, $form)
     {
         // Validate against the BRP value set server-side, never against the submitted value.
-        $municipalityCode = $this->get_prefilled_value();
+        $municipalityCode = $this->getPrefilledValue();
 
         if (empty($municipalityCode)) {
             $this->failed_validation = true;
@@ -98,8 +98,8 @@ class MunicipalityCheckField extends GF_Field
             return $this->get_field_input_editor();
         }
 
-        $bsn = $this->check_bsn_value_from_session();
-        $municipalityCode = $this->get_prefilled_value();
+        $bsn = $this->bsnValueFromSession();
+        $municipalityCode = $this->getPrefilledValue();
         $municipalityCodeSetting = $this->get_municipality_code_setting();
 
         if (empty($bsn) || empty($municipalityCodeSetting)) {
@@ -149,7 +149,7 @@ class MunicipalityCheckField extends GF_Field
      */
     public function get_field_container($atts, $form)
     {
-        $municipalityCode = $this->get_prefilled_value();
+        $municipalityCode = $this->getPrefilledValue();
         $municipalityCodeSetting = $this->get_municipality_code_setting();
         $successMessageIsEmpty = empty($this->pgMunicipalityCheckSuccessMessage ?? false);
 

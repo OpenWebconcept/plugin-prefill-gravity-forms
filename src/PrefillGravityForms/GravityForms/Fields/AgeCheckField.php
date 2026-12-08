@@ -69,7 +69,7 @@ class AgeCheckField extends GF_Field
     public function validate($value, $form)
     {
         // Validate against the BRP value set server-side, never against the submitted value.
-        $dateOfBirth = $this->get_prefilled_value();
+        $dateOfBirth = $this->getPrefilledValue();
 
         if (empty($dateOfBirth)) {
             $this->failed_validation = true;
@@ -99,8 +99,8 @@ class AgeCheckField extends GF_Field
             return $this->get_field_input_editor();
         }
 
-        $bsn = $this->check_bsn_value_from_session();
-        $dateOfBirth = $this->get_prefilled_value();
+        $bsn = $this->bsnValueFromSession();
+        $dateOfBirth = $this->getPrefilledValue();
         $minimumAgeSetting = $this->get_minimum_age_setting();
         $maximumAgeSetting = $this->get_maximum_age_setting();
 
@@ -151,7 +151,7 @@ class AgeCheckField extends GF_Field
      */
     public function get_field_container($atts, $form)
     {
-        $dateOfBirth = $this->get_prefilled_value();
+        $dateOfBirth = $this->getPrefilledValue();
         $successMessageIsEmpty = empty($this->pgAgeCheckSuccessMessage ?? false);
 
         if ($dateOfBirth && $this->check_age($dateOfBirth) && $successMessageIsEmpty) {

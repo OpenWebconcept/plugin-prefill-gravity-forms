@@ -17,7 +17,7 @@ trait PrefilledValue
      * and 'gform_pre_validation' hooks. The submitted value is never used for the checks,
      * because it is controlled by the client.
      */
-    protected function get_prefilled_value(): string
+    protected function getPrefilledValue(): string
     {
         return is_string($this->defaultValue) || is_numeric($this->defaultValue) ? (string) $this->defaultValue : '';
     }
