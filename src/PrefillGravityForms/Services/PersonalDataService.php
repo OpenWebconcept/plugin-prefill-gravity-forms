@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OWC\PrefillGravityForms\Services;
 
 use Exception;
+use OWC\PrefillGravityForms\GravityForms\GravityFormsSettings;
 use OWC\PrefillGravityForms\Abstracts\PostController;
 use OWC\PrefillGravityForms\Controllers\BaseController;
 use OWC\PrefillGravityForms\Traits\ControllerTrait;
@@ -70,7 +71,7 @@ class PersonalDataService
         }
 
         if ('' === $goalBinding) {
-            $goalBinding = \OWC\PrefillGravityForms\GravityForms\GravityFormsSettings::make()->getGoalBinding();
+            $goalBinding = GravityFormsSettings::make()->getGoalBinding();
         }
 
         $data = $this->controller->get($goalBinding, $processing);
