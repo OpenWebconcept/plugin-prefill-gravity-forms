@@ -397,6 +397,8 @@ abstract class BaseController
      * Unlike handleCurl(), this method does not require a BSN in the response and never
      * includes the raw response in exception messages.
      *
+     * @since NEXT
+     *
      * @param array<int, mixed> $args cURL options, merged with the default arguments.
      *
      * @throws Exception With a fixed message when the request fails or the body is not valid JSON.
