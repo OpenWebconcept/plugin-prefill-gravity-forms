@@ -49,7 +49,7 @@ class PostControllerResidentsCountTest extends TestCase
         $stored = null;
         WP_Mock::userFunction('set_transient', [
             'times' => 1,
-            'args' => [hash('sha256', 'residents_count_' . self::ID), '*', HOUR_IN_SECONDS],
+            'args' => [$this->residentsKey($controller), '*', HOUR_IN_SECONDS],
             'return' => function (string $key, string $value) use (&$stored): bool {
                 $stored = $value;
 
@@ -68,7 +68,7 @@ class PostControllerResidentsCountTest extends TestCase
         $controller->shouldNotReceive('executeCurlRequest');
 
         WP_Mock::userFunction('get_transient', [
-            'args' => [hash('sha256', 'residents_count_' . self::ID)],
+            'args' => [$this->residentsKey($controller)],
             'return' => EncryptionService::encrypt(['count' => 2]),
         ]);
 
@@ -207,7 +207,7 @@ class PostControllerResidentsCountTest extends TestCase
             'body' => $this->fixture('brp-v2-zoek-nummeraanduiding.json'),
         ]);
 
-        $residentsKey = hash('sha256', 'residents_count_' . self::ID);
+        $residentsKey = $this->residentsKey($controller);
         WP_Mock::userFunction('get_transient', ['times' => 1, 'args' => [$residentsKey], 'return' => false]);
         WP_Mock::userFunction('set_transient', ['times' => 1, 'args' => [$residentsKey, '*', '*'], 'return' => true]);
 
@@ -247,6 +247,20 @@ class PostControllerResidentsCountTest extends TestCase
         $settings->setValue($controller, GravityFormsSettings::make());
 
         return $controller;
+    }
+
+    /**
+     * Transient key as built in PostController::countResidents(), with the goal binding and processing from the settings.
+     */
+    private function residentsKey(PinkRoccadeV2Controller $controller): string
+    {
+        return hash('sha256', 'residents_count_' . serialize([
+            get_class($controller),
+            self::OPTIONS['owc-iconnect-base-url'],
+            self::ID,
+            self::OPTIONS['owc-iconnect-goal-binding'],
+            self::OPTIONS['owc-iconnect-processing'],
+        ]));
     }
 
     private function fixture(string $name): array

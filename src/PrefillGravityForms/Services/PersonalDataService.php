@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace OWC\PrefillGravityForms\Services;
 
 use Exception;
-use OWC\PrefillGravityForms\GravityForms\GravityFormsSettings;
 use OWC\PrefillGravityForms\Abstracts\PostController;
 use OWC\PrefillGravityForms\Controllers\BaseController;
+use OWC\PrefillGravityForms\GravityForms\GravityFormsSettings;
 use OWC\PrefillGravityForms\Traits\ControllerTrait;
 use OWC\PrefillGravityForms\Traits\Logger;
 
