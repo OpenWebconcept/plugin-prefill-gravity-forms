@@ -1,6 +1,6 @@
 # Changelog
 
-## [NEXT] - 2026-
+## [v3.0.0] - 2026-12-11
 
 -   Added: UserModel address getters for BRP API v2 (`street()`, `city()`, `houseNumberAddition()`, `nummeraanduidingIdentificatie()`)
 -   Added: number of residents at the residential address via BRP search query `ZoekMetNummeraanduidingIdentificatie` (`PostController::countResidents()`, `UserModel::residentsCount()`)

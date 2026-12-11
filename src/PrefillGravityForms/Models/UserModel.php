@@ -112,7 +112,7 @@ class UserModel
     }
 
     /**
-     * @since NEXT
+     * @since 3.0.0
      */
     public function houseNumberAddition(): string
     {
@@ -120,7 +120,7 @@ class UserModel
     }
 
     /**
-     * @since NEXT
+     * @since 3.0.0
      */
     public function street(): string
     {
@@ -132,7 +132,7 @@ class UserModel
     }
 
     /**
-     * @since NEXT
+     * @since 3.0.0
      */
     public function city(): string
     {
@@ -146,7 +146,7 @@ class UserModel
     /**
      * BAG identification (16 digits) of the address the person is registered at, or an empty string.
      *
-     * @since NEXT
+     * @since 3.0.0
      */
     public function nummeraanduidingIdentificatie(): string
     {
@@ -162,7 +162,7 @@ class UserModel
      * Number of persons registered at the residential address of the logged-in user.
      * Only available for BRP API v2 suppliers; null when it cannot be determined.
      *
-     * @since NEXT
+     * @since 3.0.0
      */
     public function residentsCount(): ?int
     {
@@ -190,7 +190,7 @@ class UserModel
     /**
      * Returns the first non-empty scalar found at one of the given dot-notated paths, as a string.
      *
-     * @since NEXT
+     * @since 3.0.0
      */
     private function stringValue(string ...$paths): string
     {

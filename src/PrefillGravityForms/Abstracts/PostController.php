@@ -15,7 +15,7 @@ abstract class PostController extends BaseController
     /**
      * Mapping key of the virtual "number of residents" field.
      *
-     * @since NEXT
+     * @since 3.0.0
      */
     public const RESIDENTS_COUNT_KEY = 'aantalBewoners';
 
@@ -25,7 +25,7 @@ abstract class PostController extends BaseController
      *
      * Only the count is kept: the persons in the response are discarded and never cached.
      *
-     * @since NEXT
+     * @since 3.0.0
      *
      * @return int|null Null when the count could not be determined.
      */
@@ -99,7 +99,7 @@ abstract class PostController extends BaseController
      * Adds the number of residents to the API response, but only when one of the form fields is mapped to it.
      * The count is added after the (BSN-cached) person response has been retrieved, so it is never stored in that cache.
      *
-     * @since NEXT
+     * @since 3.0.0
      *
      * @param array<string, mixed> $form
      * @param array<mixed> $apiResponse
@@ -129,7 +129,7 @@ abstract class PostController extends BaseController
     }
 
     /**
-     * @since NEXT
+     * @since 3.0.0
      *
      * @param array<string, mixed> $form
      */
@@ -153,7 +153,7 @@ abstract class PostController extends BaseController
     /**
      * Request body for counting the residents of an address; only the BSN field is requested to minimise the data returned.
      *
-     * @since NEXT
+     * @since 3.0.0
      *
      * @return array{type: string, nummeraanduidingIdentificatie: string, fields: list<string>}
      */

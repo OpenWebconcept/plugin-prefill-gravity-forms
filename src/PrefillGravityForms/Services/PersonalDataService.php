@@ -64,7 +64,7 @@ class PersonalDataService
     /**
      * Virtual field: number of persons registered at the residential address of the logged-in user (BRP API v2 only).
      *
-     * @since NEXT
+     * @since 3.0.0
      */
     private function residentsCount(string $goalBinding, string $processing): string
     {

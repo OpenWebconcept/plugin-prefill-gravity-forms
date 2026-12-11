@@ -8,7 +8,7 @@ namespace OWC\PrefillGravityForms\GravityForms\Fields\Traits;
  * Trait to handle prefilled values for Gravity Forms fields.
  * Provides a method to retrieve the prefilled value for a Gravity Forms field, ensuring it is controlled server-side.
  *
- * @since NEXT
+ * @since 3.0.0
  */
 trait PrefilledValue
 {
