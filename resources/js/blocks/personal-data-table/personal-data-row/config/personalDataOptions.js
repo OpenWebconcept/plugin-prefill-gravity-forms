@@ -105,8 +105,9 @@ const personalDataOptions = [
 		version: '2',
 	},
 	{
-		label: 'Aantal bewoners (V2)',
+		label: 'Aantal bewoners',
 		value: 'aantalBewoners',
+		version: '2',
 	},
 ];
 

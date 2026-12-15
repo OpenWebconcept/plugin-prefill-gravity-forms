@@ -39,7 +39,11 @@
     },
     "htmlElement": {
       "type": "string",
-      "enum": [ "div", "p", "span" ],
+      "enum": [
+        "div",
+        "p",
+        "span"
+      ],
       "default": "p"
     }
   },
