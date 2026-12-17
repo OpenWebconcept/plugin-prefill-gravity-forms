@@ -12,7 +12,7 @@ use Throwable;
  * Handles the migration of forms and blocks when the supplier in the add-on settings is changed from a V1
  * supplier to a V2 supplier. The user is asked for confirmation before saving the settings.
  *
- * @since NEXT
+ * @since 3.1.0
  */
 class SupplierMigrationSettings
 {

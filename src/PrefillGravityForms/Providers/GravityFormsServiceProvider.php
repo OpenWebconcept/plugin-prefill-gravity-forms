@@ -27,7 +27,7 @@ class GravityFormsServiceProvider extends ServiceProvider
     }
 
     /**
-     * @since NEXT
+     * @since 3.1.0
      */
     protected function registerCommands(): void
     {

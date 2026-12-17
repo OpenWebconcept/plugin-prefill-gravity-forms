@@ -9,7 +9,7 @@ use Throwable;
 use WP_CLI;
 
 /**
- * @since NEXT
+ * @since 3.1.0
  */
 class MigrateSupplierCommand
 {

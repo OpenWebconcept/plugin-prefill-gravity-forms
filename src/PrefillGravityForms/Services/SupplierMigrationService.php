@@ -20,7 +20,7 @@ use stdClass;
  *
  * Only forms and blocks linked to the V1 supplier are touched, so running a migration twice is harmless.
  *
- * @since NEXT
+ * @since 3.1.0
  */
 class SupplierMigrationService
 {

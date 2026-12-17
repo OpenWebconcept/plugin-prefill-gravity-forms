@@ -10,7 +10,7 @@ namespace OWC\PrefillGravityForms\SupplierMigration;
  * The supplier specific mappings live in config/supplier-migrations/sources and extend the base mapping.
  * A value of null means there is no V2 counterpart, these fields need to be linked manually after migrating.
  *
- * @since NEXT
+ * @since 3.1.0
  */
 final class V1ToV2FieldMapping
 {

@@ -8,7 +8,7 @@ declare(strict_types=1);
  * Options that are not listed remain unchanged, these are translated on runtime by the PersonalDataService.
  * The mapped values must be available in resources/js/blocks/personal-data-table/personal-data-row/config/personalDataOptions.js.
  *
- * @since NEXT
+ * @since 3.1.0
  */
 return [
     'verblijfplaats.straat' => ['value' => 'verblijfplaats.verblijfadres.officieleStraatnaam', 'label' => 'Straat'],

@@ -8,7 +8,7 @@ use OWC\PrefillGravityForms\SupplierMigration\V1ToV2FieldMapping;
  * Maps the 'linkedFieldValue' of VrijBRP (V1) fields to the V2 option.
  * Fields without a V2 counterpart (null or not listed) need to be linked manually after migrating.
  *
- * @since NEXT
+ * @since 3.1.0
  */
 
 // VrijBRP has a single partner, which is available with most of its attributes in V2 as well.

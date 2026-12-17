@@ -322,7 +322,7 @@ class GravityFormsAddon extends GFAddOn
     }
 
     /**
-     * @since NEXT
+     * @since 3.1.0
      */
     public function init_admin()
     {
@@ -332,7 +332,7 @@ class GravityFormsAddon extends GFAddOn
     }
 
     /**
-     * @since NEXT
+     * @since 3.1.0
      */
     public function plugin_settings_init()
     {
@@ -353,7 +353,7 @@ class GravityFormsAddon extends GFAddOn
      * Migrates the forms and blocks when the supplier is changed from V1 to V2 and the user confirmed this.
      *
      * @param array $settings
-     * @since NEXT
+     * @since 3.1.0
      */
     public function update_plugin_settings($settings)
     {
@@ -373,7 +373,7 @@ class GravityFormsAddon extends GFAddOn
     }
 
     /**
-     * @since NEXT
+     * @since 3.1.0
      */
     private function enqueueSupplierMigrationScript(): void
     {
